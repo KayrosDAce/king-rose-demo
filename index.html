@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King Rose — Цветы и шары 24/7 · Бишкек</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#FFFFFF',
+            blush: '#F9F6F2',
+            borderLight: '#E8E2DC',
+            ink: '#171413',
+            muted: '#6E6560',
+            wine: '#4A1520',
+            wineHover: '#340E16'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FFFFFF;
+      color: #171413;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink selection:bg-wine selection:text-white">
+
+  <!-- Clean Editorial Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-borderLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-serif text-2xl sm:text-[28px] tracking-[0.06em] uppercase text-ink">
+        King Rose
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.15em] text-muted">
+        <a href="#bouquets" class="hover:text-ink transition-colors" data-i18n="navBouquets">Букеты</a>
+        <a href="#locations" class="hover:text-ink transition-colors" data-i18n="navLocations">Адреса</a>
+        <button type="button" id="navAiBtn" class="hover:text-ink transition-colors uppercase tracking-[0.15em]" data-i18n="navAi">Консультант</button>
+      </nav>
+
+      <div class="flex items-center gap-4 text-xs">
+        <div class="flex items-center gap-2 tracking-[0.12em]">
+          <button type="button" id="langRuBtn" class="font-semibold text-ink underline underline-offset-4">RU</button>
+          <span class="text-borderLight">/</span>
+          <button type="button" id="langKgBtn" class="text-muted hover:text-ink transition-colors">KG</button>
+        </div>
+        <a href="https://wa.me/996709607608" target="_blank" rel="noopener noreferrer" class="bg-wine text-white uppercase tracking-[0.14em] text-[11px] px-4 py-2.5 hover:bg-wineHover transition-colors">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Photographic Editorial Hero -->
+    <section class="border-b border-borderLight bg-blush">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+        <div class="lg:col-span-6 px-4 sm:px-8 lg:pr-14 py-14 sm:py-20 flex flex-col justify-center">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-wine mb-4" data-i18n="heroKicker">
+            Бишкек и Кант · Круглосуточно 24/7
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] leading-[1.06] font-normal text-ink mb-5" data-i18n="heroTitle">
+            Свежие розы, букеты и шары в любое время суток
+          </h1>
+          <p class="text-sm sm:text-base text-muted leading-relaxed max-w-lg mb-8" data-i18n="heroSub">
+            Цветочный бутик King Rose (@king_rose_bishkek_). Смотрите актуальную витрину и ориентиры цен в сомах или напишите нам в WhatsApp для быстрой сборки.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#bouquets" class="bg-wine text-white text-xs uppercase tracking-[0.16em] px-7 py-4 hover:bg-wineHover transition-colors" data-i18n="heroCtaCatalog">
+              Смотреть витрину
+            </a>
+            <a href="#locations" class="border border-ink text-ink text-xs uppercase tracking-[0.16em] px-7 py-4 hover:bg-ink hover:text-white transition-colors" data-i18n="heroCtaLoc">
+              Адреса 24/7
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative min-h-[340px] lg:min-h-full overflow-hidden bg-borderLight/40">
+          <img
+            src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1200&q=85"
+            alt="King Rose Bishkek"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Photography Bouquet Grid -->
+    <section id="bouquets" class="py-16 sm:py-24 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-borderLight">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-muted mb-2" data-i18n="catKicker">Витрина и ориентиры цен</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal" data-i18n="catTitle">Коллекция букетов</h2>
+          </div>
+
+          <div id="filterBar" class="flex flex-wrap gap-5 text-xs uppercase tracking-[0.14em]"></div>
+        </div>
+
+        <div id="bouquetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12"></div>
+      </div>
+    </section>
+
+    <!-- Locations (Bishkek + Kant) -->
+    <section id="locations" class="py-16 sm:py-24 px-4 sm:px-8 bg-blush border-t border-b border-borderLight">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-wine mb-2" data-i18n="locKicker">Работаем без выходных</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal" data-i18n="locTitle">Филиалы 24/7</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white border border-borderLight p-8 sm:p-10 flex flex-col justify-between gap-8">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-2" data-i18n="cityBishkek">Бишкек</p>
+              <h3 class="font-serif text-3xl mb-2" data-i18n="bishkekAddr">ул. Байтик Баатыра, 1Г</h3>
+              <p class="text-sm text-muted" data-i18n="hours24">Круглосуточно · 24/7</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-borderLight">
+              <a href="tel:+996709607608" class="text-sm font-medium hover:text-wine transition-colors">+996 709 607 608</a>
+              <a href="https://wa.me/996709607608" target="_blank" rel="noopener noreferrer" class="bg-wine text-white text-[11px] uppercase tracking-[0.14em] px-5 py-3 hover:bg-wineHover transition-colors" data-i18n="writeBishkek">
+                Написать в WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-borderLight p-8 sm:p-10 flex flex-col justify-between gap-8">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-2" data-i18n="cityKant">Кант</p>
+              <h3 class="font-serif text-3xl mb-2" data-i18n="kantAddr">Филиал King Rose · Кант</h3>
+              <p class="text-sm text-muted" data-i18n="hours24b">Круглосуточно · 24/7</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-borderLight">
+              <a href="tel:+996700607609" class="text-sm font-medium hover:text-wine transition-colors">+996 700 607 609</a>
+              <a href="https://wa.me/996700607609" target="_blank" rel="noopener noreferrer" class="border border-ink text-ink text-[11px] uppercase tracking-[0.14em] px-5 py-3 hover:bg-ink hover:text-white transition-colors" data-i18n="writeKant">
+                Написать в Кант
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="py-10 px-4 sm:px-8 text-xs text-muted bg-white">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="font-serif text-lg text-ink uppercase tracking-[0.06em]">King Rose</span>
+        <span class="ml-2">· @king_rose_bishkek_ · 217K+</span>
+      </div>
+      <div class="flex flex-wrap gap-6">
+        <a href="tel:+996709607608" class="hover:text-ink transition-colors">Бишкек: +996 709 607 608</a>
+        <a href="tel:+996700607609" class="hover:text-ink transition-colors">Кант: +996 700 607 609</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Floating Consultant Button -->
+  <button type="button" id="floatingAiBtn" class="fixed bottom-5 right-5 z-30 bg-ink text-white px-5 py-3 text-[11px] uppercase tracking-[0.15em] shadow-md hover:bg-wine transition-colors" data-i18n="floatingAi">
+    Консультант 24/7
+  </button>
+
+  <!-- Bouquet Detail Drawer -->
+  <div id="itemDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-ink/40 flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-white h-full overflow-y-auto border-l border-borderLight flex flex-col">
+      <div class="px-6 py-4 border-b border-borderLight flex items-center justify-between sticky top-0 bg-white z-10">
+        <span class="text-[11px] uppercase tracking-[0.16em] text-muted" data-i18n="drawerKicker">О букете</span>
+        <button type="button" id="closeItemDrawer" class="w-8 h-8 border border-borderLight flex items-center justify-center text-lg hover:bg-blush" aria-label="Close">×</button>
+      </div>
+      <div id="itemDrawerBody" class="p-6 flex-1 flex flex-col justify-between gap-6"></div>
+    </div>
+  </div>
+
+  <!-- AI Florist Drawer -->
+  <div id="chatDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-ink/40 flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-white h-full border-l border-borderLight flex flex-col">
+      <div class="px-6 py-4 border-b border-borderLight flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl" data-i18n="chatTitle">Флорист-консультант</h3>
+          <p class="text-[11px] text-muted" data-i18n="chatSub">24/7 · RU и KG</p>
+        </div>
+        <button type="button" id="closeChatDrawer" class="w-8 h-8 border border-borderLight flex items-center justify-center text-lg hover:bg-blush" aria-label="Close">×</button>
+      </div>
+
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-3 bg-blush/60"></div>
+      <div id="chatChips" class="px-4 py-2.5 border-t border-borderLight flex flex-wrap gap-1.5 bg-white"></div>
+      <form id="chatForm" class="p-4 border-t border-borderLight flex gap-2 bg-white">
+        <input id="chatInput" type="text" autocomplete="off" class="flex-1 border border-borderLight px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
+        <button type="submit" class="bg-wine text-white text-[11px] uppercase tracking-[0.14em] px-4 py-2.5 hover:bg-wineHover transition-colors" data-i18n="chatSend">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const BOUQUETS = [
+      {
+        id: 'KR-01',
+        cat: 'roses',
+        name: { ru: 'Букет-комплимент', kg: 'Комплимент букет' },
+        priceLabel: { ru: 'от 2 000 сом', kg: '2 000 сомдон' },
+        desc: { ru: 'Нежные розовые розы в матовой дизайнерской упаковке.', kg: 'Дизайнердик таңгактагы назик кызгылт розалар.' },
+        img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'KR-02',
+        cat: 'roses',
+        name: { ru: 'Классика · 25 красных роз', kg: 'Классика · 25 кызыл роза' },
+        priceLabel: { ru: '4 500 сом', kg: '4 500 сом' },
+        desc: { ru: 'Свежие отборные красные розы с атласной лентой.', kg: 'Атлас тасмалуу жаңы тандалган кызыл розалар.' },
+        img: 'https://images.unsplash.com/photo-1557925923-6885735abfb1?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'KR-03',
+        cat: 'author',
+        name: { ru: 'Авторский букет', kg: 'Автордук букет' },
+        priceLabel: { ru: '7 500 сом', kg: '7 500 сом' },
+        desc: { ru: 'Объёмная композиция из садовых и кустовых роз.', kg: 'Бакча жана бадал розаларынан чогултулган композиция.' },
+        img: 'https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'KR-04',
+        cat: 'author',
+        name: { ru: 'Нежный розовый микс', kg: 'Назик кызгылт микс' },
+        priceLabel: { ru: '12 000 сом', kg: '12 000 сом' },
+        desc: { ru: 'Пышный праздничный букет в пастельной гамме.', kg: 'Пастель түстөрүндөгү майрамдык чоң букет.' },
+        img: 'https://images.unsplash.com/photo-1531306760863-7fb02a41db12?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'KR-05',
+        cat: 'balloons',
+        name: { ru: 'Набор гелиевых шаров', kg: 'Гелий шарлар топтому' },
+        priceLabel: { ru: 'от 1 500 сом', kg: '1 500 сомдон' },
+        desc: { ru: 'Сердца и связки шаров в дополнение к любому букету.', kg: 'Каалаган букетке кошумча жүрөкчө жана гелий шарлар.' },
+        img: 'https://images.unsplash.com/photo-1509635214689-98ef31ec7e82?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'KR-06',
+        cat: 'roses',
+        name: { ru: 'VIP · 101 роза', kg: 'VIP · 101 роза' },
+        priceLabel: { ru: 'от 22 000 сом', kg: '22 000 сомдон' },
+        desc: { ru: 'Большой букет из 101 свежей розы с круглосуточной сборкой.', kg: '101 жаңы розадан турган чоң букет, 24/7 даярдалат.' },
+        img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=85'
+      }
+    ];
+
+    const I18N = {
+      ru: {
+        navBouquets: 'Букеты',
+        navLocations: 'Адреса',
+        navAi: 'Консультант',
+        heroKicker: 'Бишкек и Кант · Круглосуточно 24/7',
+        heroTitle: 'Свежие розы, букеты и шары в любое время суток',
+        heroSub: 'Цветочный бутик King Rose (@king_rose_bishkek_). Смотрите актуальную витрину и ориентиры цен в сомах или напишите нам в WhatsApp для быстрой сборки.',
+        heroCtaCatalog: 'Смотреть витрину',
+        heroCtaLoc: 'Адреса 24/7',
+        catKicker: 'Витрина и ориентиры цен',
+        catTitle: 'Коллекция букетов',
+        catAll: 'Все',
+        catRoses: 'Розы',
+        catAuthor: 'Авторские',
+        catBalloons: 'Шары',
+        locKicker: 'Работаем без выходных',
+        locTitle: 'Филиалы 24/7',
+        cityBishkek: 'Бишкек',
+        cityKant: 'Кант',
+        bishkekAddr: 'ул. Байтик Баатыра, 1Г',
+        kantAddr: 'Филиал King Rose · Кант',
+        hours24: 'Круглосуточно · 24/7',
+        hours24b: 'Круглосуточно · 24/7',
+        writeBishkek: 'Написать в WhatsApp',
+        writeKant: 'Написать в Кант',
+        floatingAi: 'Консультант 24/7',
+        drawerKicker: 'О букете',
+        waAskBishkek: 'Уточнить в Бишкеке (WhatsApp)',
+        waAskKant: 'Уточнить в Канте (WhatsApp)',
+        chatTitle: 'Флорист-консультант',
+        chatSub: '24/7 · RU и KG',
+        chatSend: 'Отправить',
+        chatPlaceholder: 'Спросите про букеты, цены или адреса...',
+        chatWelcome: 'Здравствуйте! Я консультант King Rose (работаем 24/7 в Бишкеке и Канте). Подскажу букет под бюджет, цены на розы, шары или адрес филиала.',
+        chips: ['Букет до 5 000 сом', 'Сколько 101 роза?', 'Есть шары?', 'Адреса 24/7']
+      },
+      kg: {
+        navBouquets: 'Букеттер',
+        navLocations: 'Даректер',
+        navAi: 'Кеңешчи',
+        heroKicker: 'Бишкек жана Кант · Күнү-түнү 24/7',
+        heroTitle: 'Жаңы розалар, букеттер жана шарлар сутканын каалаган убагында',
+        heroSub: 'King Rose (@king_rose_bishkek_) гүл бутиги. Букеттерди жана сом менен бааларды көрүңүз же тез чогултуу үчүн WhatsApp аркылуу жазыңыз.',
+        heroCtaCatalog: 'Витринаны көрүү',
+        heroCtaLoc: 'Даректер 24/7',
+        catKicker: 'Витрина жана баалар',
+        catTitle: 'Букеттер коллекциясы',
+        catAll: 'Баары',
+        catRoses: 'Розалар',
+        catAuthor: 'Автордук',
+        catBalloons: 'Шарлар',
+        locKicker: 'Дем алышсыз иштейбиз',
+        locTitle: 'Филиалдар 24/7',
+        cityBishkek: 'Бишкек',
+        cityKant: 'Кант',
+        bishkekAddr: 'Байтик Баатыр көч., 1Г',
+        kantAddr: 'King Rose филиалы · Кант',
+        hours24: 'Күнү-түнү · 24/7',
+        hours24b: 'Күнү-түнү · 24/7',
+        writeBishkek: 'WhatsApp жазуу',
+        writeKant: 'Кантка жазуу',
+        floatingAi: 'Кеңешчи 24/7',
+        drawerKicker: 'Букет тууралуу',
+        waAskBishkek: 'Бишкектен тактоо (WhatsApp)',
+        waAskKant: 'Канттан тактоо (WhatsApp)',
+        chatTitle: 'Флорист-кеңешчи',
+        chatSub: '24/7 · RU жана KG',
+        chatSend: 'Жөнөтүү',
+        chatPlaceholder: 'Букет, баа же дарек тууралуу сураңыз...',
+        chatWelcome: 'Саламатсызбы! Мен King Rose кеңешчисимин (Бишкек жана Кантта 24/7 иштейбиз). Бюджетке жараша букет, шар бааларын же даректерди айтып берем.',
+        chips: ['5 000 сомго чейин букет', '101 роза канча?', 'Шарлар барбы?', 'Даректер 24/7']
+      }
+    };
+
+    const state = { lang: 'ru', cat: 'all', chat: [] };
+    function t(k) { return I18N[state.lang][k] || k; }
+
+    function renderStatic() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[state.lang][k] !== undefined) el.textContent = I18N[state.lang][k];
+      });
+      document.getElementById('chatInput').placeholder = t('chatPlaceholder');
+      document.getElementById('langRuBtn').className = state.lang === 'ru' ? 'font-semibold text-ink underline underline-offset-4' : 'text-muted hover:text-ink transition-colors';
+      document.getElementById('langKgBtn').className = state.lang === 'kg' ? 'font-semibold text-ink underline underline-offset-4' : 'text-muted hover:text-ink transition-colors';
+    }
+
+    function renderFilters() {
+      const box = document.getElementById('filterBar');
+      const items = [
+        { k: 'all', l: t('catAll') },
+        { k: 'roses', l: t('catRoses') },
+        { k: 'author', l: t('catAuthor') },
+        { k: 'balloons', l: t('catBalloons') }
+      ];
+      box.innerHTML = items.map((c) => `
+        <button type="button" data-cat="${c.k}" class="pb-1 transition-colors ${state.cat === c.k ? 'text-ink border-b-2 border-wine font-medium' : 'text-muted hover:text-ink'}">${c.l}</button>
+      `).join('');
+      box.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+        state.cat = b.getAttribute('data-cat');
+        renderFilters();
+        renderGrid();
+      }));
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('bouquetGrid');
+      const list = BOUQUETS.filter((b) => state.cat === 'all' || b.cat === state.cat);
+      grid.innerHTML = list.map((b) => `
+        <article class="group cursor-pointer" data-open-id="${b.id}">
+          <div class="aspect-[3/4] overflow-hidden bg-blush mb-4">
+            <img src="${b.img}" alt="${b.name[state.lang]}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" />
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-serif text-2xl text-ink group-hover:text-wine transition-colors">${b.name[state.lang]}</h3>
+            <span class="text-sm font-medium text-ink whitespace-nowrap">${b.priceLabel[state.lang]}</span>
+          </div>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">${b.desc[state.lang]}</p>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-id]').forEach((card) => {
+        card.addEventListener('click', () => openItem(card.getAttribute('data-open-id')));
+      });
+    }
+
+    function openItem(id) {
+      const b = BOUQUETS.find((x) => x.id === id);
+      if (!b) return;
+      const msg = encodeURIComponent(`Здравствуйте! Интересует «${b.name.ru}» (${b.priceLabel.ru}). Подскажите наличие?`);
+      document.getElementById('itemDrawerBody').innerHTML = `
+        <div class="space-y-5">
+          <div class="aspect-[4/3] overflow-hidden bg-blush">
+            <img src="${b.img}" alt="${b.name[state.lang]}" class="w-full h-full object-cover object-center" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-serif text-3xl text-ink">${b.name[state.lang]}</h3>
+              <span class="text-base font-medium text-wine whitespace-nowrap">${b.priceLabel[state.lang]}</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed mt-3">${b.desc[state.lang]}</p>
+          </div>
+        </div>
+        <div class="space-y-2.5 pt-4 border-t border-borderLight">
+          <a href="https://wa.me/996709607608?text=${msg}" target="_blank" rel="noopener noreferrer" class="block w-full bg-wine text-white text-center text-xs uppercase tracking-[0.14em] py-4 hover:bg-wineHover transition-colors">${t('waAskBishkek')}</a>
+          <a href="https://wa.me/996700607609?text=${msg}" target="_blank" rel="noopener noreferrer" class="block w-full border border-ink text-ink text-center text-xs uppercase tracking-[0.14em] py-3.5 hover:bg-ink hover:text-white transition-colors">${t('waAskKant')}</a>
+        </div>
+      `;
+      document.getElementById('itemDrawer').classList.add('open');
+    }
+
+    function replyAi(text) {
+      const q = text.toLowerCase();
+      const kg = state.lang === 'kg';
+      if (q.includes('101') || q.includes('vip')) {
+        return kg ? '101 роза VIP букети 22 000 сомдон башталат. Бишкекте (+996 709 607 608) жана Кантта (+996 700 607 609) күнү-түнү даярдайбыз.' : 'VIP-букет из 101 розы — от 22 000 сом. Собираем круглосуточно в Бишкеке (+996 709 607 608) и Канте (+996 700 607 609).';
+      }
+      if (q.includes('шар') || q.includes('баллон')) {
+        return kg ? 'Гелий шарлар топтому 1 500 сомдон башталат.' : 'Наборы гелиевых шаров — от 1 500 сом.';
+      }
+      if (q.includes('адрес') || q.includes('дарек') || q.includes('где') || q.includes('кайда') || q.includes('24')) {
+        return kg ? 'Күнү-түнү 24/7 иштейбиз! Бишкек: Байтик Баатыр 1Г (+996 709 607 608). Кант: +996 700 607 609.' : 'Работаем 24/7! Бишкек: ул. Байтик Баатыра, 1Г (+996 709 607 608). Кант: +996 700 607 609.';
+      }
+      if (q.includes('5 000') || q.includes('5000') || q.includes('бюджет') || q.includes('букет')) {
+        return kg ? '5 000 сомго чейин: Комплимент букет (2 000 сомдон) жана Классика 25 роза (4 500 сом) бар.' : 'До 5 000 сом подойдут Букет-комплимент (от 2 000 сом) и Классика 25 роз (4 500 сом).';
+      }
+      return kg ? 'King Rose (Бишкек жана Кант, 24/7): букеттер 2 000 сомдон, 25 роза 4 500 сом, автордук букет 7 500 сом, микс 12 000 сом. Кайсы шаарга керек?' : 'King Rose (24/7, Бишкек и Кант): комплименты от 2 000 сом, 25 роз 4 500 сом, авторский букет 7 500 сом, микс 12 000 сом. Подсказать по Бишкеку или Канту?';
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chatMessages');
+      if (!state.chat.length) state.chat.push({ role: 'bot', text: t('chatWelcome') });
+      box.innerHTML = state.chat.map((m) => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] px-4 py-3 text-sm leading-relaxed ${m.role === 'user' ? 'bg-wine text-white' : 'bg-white border border-borderLight text-ink'}">${m.text}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+
+      const chips = document.getElementById('chatChips');
+      chips.innerHTML = I18N[state.lang].chips.map((c) => `
+        <button type="button" data-chip="${c}" class="text-[11px] px-2.5 py-1.5 border border-borderLight bg-blush hover:border-ink transition-colors">${c}</button>
+      `).join('');
+      chips.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => {
+        const txt = b.getAttribute('data-chip');
+        state.chat.push({ role: 'user', text: txt });
+        state.chat.push({ role: 'bot', text: replyAi(txt) });
+        renderChat();
+      }));
+    }
+
+    function setLang(l) {
+      if (state.lang === l) return;
+      state.lang = l;
+      state.chat = [{ role: 'bot', text: t('chatWelcome') }];
+      renderStatic();
+      renderFilters();
+      renderGrid();
+      renderChat();
+    }
+
+    document.getElementById('langRuBtn').addEventListener('click', () => setLang('ru'));
+    document.getElementById('langKgBtn').addEventListener('click', () => setLang('kg'));
+    document.getElementById('closeItemDrawer').addEventListener('click', () => document.getElementById('itemDrawer').classList.remove('open'));
+    document.getElementById('itemDrawer').addEventListener('click', (e) => { if (e.target.id === 'itemDrawer') e.target.classList.remove('open'); });
+
+    function openChat() { renderChat(); document.getElementById('chatDrawer').classList.add('open'); }
+    document.getElementById('navAiBtn').addEventListener('click', openChat);
+    document.getElementById('floatingAiBtn').addEventListener('click', openChat);
+    document.getElementById('closeChatDrawer').addEventListener('click', () => document.getElementById('chatDrawer').classList.remove('open'));
+    document.getElementById('chatDrawer').addEventListener('click', (e) => { if (e.target.id === 'chatDrawer') e.target.classList.remove('open'); });
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.chat.push({ role: 'user', text: txt });
+      state.chat.push({ role: 'bot', text: replyAi(txt) });
+      inp.value = '';
+      renderChat();
+    });
+
+    renderStatic();
+    renderFilters();
+    renderGrid();
+    renderChat();
+  </script>
+</body>
+</html>
